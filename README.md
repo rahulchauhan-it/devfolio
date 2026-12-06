@@ -1,10 +1,11 @@
 # DevFolio
 
-   [![CI](https://github.com/rahulchauhan-it/devfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/rahulchauhan-it/devfolio/actions/workflows/ci.yml)
+[![CI](https://github.com/rahulchauhan-it/devfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/rahulchauhan-it/devfolio/actions/workflows/ci.yml)
 
 > A containerized portfolio platform for a Full Stack Java Developer, currently under construction: REST API, admin CMS, live GitHub integration, observability, and CI/CD.
 
-**Live demo:** 
+## Live demo
+
 | | Link |
 |---|---|
 | **API base URL** | https://devfolio-api-4zgu.onrender.com |
@@ -14,8 +15,8 @@
 | **Frontend** | Coming soon |
 
 > **Note:** the API runs on Render's free tier, which sleeps after 15 minutes
-> without traffic. The first request after that can take up to ~2 minute
-> (measured: ~2 min 12 s) while the service wakes up. Later requests are fast.
+> without traffic. The first request after that can take up to ~2 minutes
+> (measured: ~2 min 14 s) while the service wakes up. Later requests are fast.
 
 ## About me
 
@@ -57,10 +58,11 @@ the site itself demonstrates Java/Spring Boot, database design, security, testin
 | Database | PostgreSQL 18, Flyway migrations | Done |
 | Testing | JUnit 5, Mockito, AssertJ, MockMvc, Testcontainers | Done |
 | DevOps | Docker (multi-stage build), Docker Compose | Done |
-| CI/CD | GitHub Actions | Planned |
+| CI/CD | GitHub Actions | Done |
 | Security | Spring Security, JWT | Planned |
 | Frontend | React, TypeScript, Vite, Tailwind CSS, TanStack Query | Planned |
-| Hosting | Vercel (frontend), Render or Fly.io (backend), Neon (PostgreSQL) | Planned |
+| Hosting | Render (backend), Neon (PostgreSQL) | Done |
+| Hosting | Vercel (frontend) | Planned |
 
 ## API
 
@@ -77,7 +79,7 @@ Errors use the standard `application/problem+json` format.
 **With Docker (recommended)**
 
 ```bash
-git clone https://github.com/<your-github-username>/devfolio.git
+git clone https://github.com/rahulchauhan-it/devfolio.git
 cd devfolio
 cp .env.example .env        # Windows (cmd): copy .env.example .env
 docker compose up --build
