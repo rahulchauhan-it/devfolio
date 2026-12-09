@@ -8,15 +8,18 @@
 
 | | Link |
 |---|---|
+| **Frontend** | https://devfolio-indol-alpha.vercel.app |
 | **API base URL** | https://devfolio-api-4zgu.onrender.com |
 | **Health check** | https://devfolio-api-4zgu.onrender.com/actuator/health |
 | **Projects list** | https://devfolio-api-4zgu.onrender.com/api/v1/projects |
 | **Project detail** | https://devfolio-api-4zgu.onrender.com/api/v1/projects/devfolio |
-| **Frontend** | Coming soon |
 
 > **Note:** the API runs on Render's free tier, which sleeps after 15 minutes
 > without traffic. The first request after that can take up to ~2 minutes
-> (measured: ~2 min 14 s) while the service wakes up. Later requests are fast.
+> (measured: ~2 min 14 s) while the service wakes up. The frontend shows a
+> "waking up the server" message while it waits. Later requests are fast.
+
+![DevFolio home page](docs/images/home.png)
 
 ## About me
 
@@ -41,9 +44,10 @@ the site itself demonstrates Java/Spring Boot, database design, security, testin
 - [x] Multi-stage Docker image and Docker Compose setup
 - [x] CI with GitHub Actions
 - [x] Public deployment
+- [x] React frontend: project list, deployed on Vercel
 
 **Planned**
-- [ ] React frontend: Home, Projects, Project detail, Skills, About, Contact, with dark/light mode
+- [ ] More frontend pages: Project detail, Skills, About, Contact, with dark/light mode
 - [ ] OpenAPI/Swagger documentation
 - [ ] Admin CMS (Spring Security + JWT) to manage projects and Markdown case studies
 - [ ] Secure contact form (validation, rate limiting)
@@ -61,8 +65,7 @@ the site itself demonstrates Java/Spring Boot, database design, security, testin
 | CI/CD | GitHub Actions | Done |
 | Security | Spring Security, JWT | Planned |
 | Frontend | React, TypeScript, Vite, Tailwind CSS, TanStack Query | Planned |
-| Hosting | Render (backend), Neon (PostgreSQL) | Done |
-| Hosting | Vercel (frontend) | Planned |
+| Hosting | Render (backend), Neon (PostgreSQL), Vercel (frontend) | Done |
 
 ## API
 
@@ -84,6 +87,16 @@ cd devfolio
 cp .env.example .env        # Windows (cmd): copy .env.example .env
 docker compose up --build
 ```
+**Frontend**
+
+```bash
+cd frontend
+cp .env.example .env        # Windows (cmd): copy .env.example .env
+npm install
+npm run dev
+```
+
+Open http://localhost:5173. `VITE_API_BASE_URL` in `.env` points at the API.
 
 - Health check: http://localhost:8080/actuator/health
 - Projects API: http://localhost:8080/api/v1/projects
@@ -106,6 +119,7 @@ The backend reads its settings from environment variables (see `.env.example`).
 | `DB_URL` | JDBC URL of the PostgreSQL database | none (required) |
 | `DB_USERNAME` | Database user | none (required) |
 | `DB_PASSWORD` | Database password | none (required) |
+| `VITE_API_BASE_URL` | Frontend, the API's base URL, no trailing slash | none (required) |
 | `CORS_ALLOWED_ORIGIN` | Frontend origin allowed to call the API (CORS). Exact origin, no trailing slash. | `http://localhost:5173` |
 
 With Docker Compose, the database variables are provided by `docker-compose.yml` and your `.env`.
@@ -116,6 +130,7 @@ In production, set `CORS_ALLOWED_ORIGIN` to the deployed frontend's URL.
 ```
 devfolio/
 ├── backend/             Spring Boot API (Dockerfile, Flyway migrations, tests)
+├──frontend/             React + TypeScript app (Vite)
 ├── docs/                Architecture, database schema, wireframes, decision records
 ├── docker-compose.yml   PostgreSQL + backend
 └── .env.example         Required environment variables
@@ -137,7 +152,7 @@ devfolio/
 | 3 | Docker and Docker Compose | Done |
 | 4 | CI with GitHub Actions | Done |
 | 5 | Deploy backend and database (public URL) | Done |
-| 6 | React frontend | Planned |
+| 6 | React frontend (list page deployed; detail page, styling, other pages next) | In progress |
 | 7 | Security (JWT), admin CMS, contact form | Planned |
 | 8 | GitHub integration, status page, case studies | Planned |
 
