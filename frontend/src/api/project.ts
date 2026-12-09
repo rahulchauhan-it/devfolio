@@ -14,7 +14,9 @@ export async function fetchProjects(
             throw err;
         }
         console.error("Failed to reach the API", err);
-        throw new Error("Could not reach the server. Please try again in a moment.");
+        throw new Error("Could not reach the server. Please try again in a moment.", {
+            cause: err,
+        });
     }
 
     if (!response.ok) {
